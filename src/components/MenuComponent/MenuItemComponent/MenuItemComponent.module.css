@@ -1,0 +1,12 @@
+.component {
+    display: flex;
+    padding: var(--space-2);
+}
+
+.component:hover {
+    background-color: var(--secondary-hover);
+}
+
+.component:active {
+    background-color: var(--secondary-active);
+}
