@@ -15,7 +15,7 @@
     transition:
         background-color 0.2s ease,
         color 0.2s ease,
-        outline-color 0.2s ease;
+        border-color 0.2s ease;
 }
 
 .button:disabled {
@@ -68,6 +68,13 @@
     --btn-foreground: var(--secondary-foreground);
 }
 
+.danger {
+    --btn-color: var(--error);
+    --btn-hover: var(--error-hover);
+    --btn-active: var(--error-active);
+    --btn-foreground: var(--error-foreground);
+}
+
 /* ==========================================================================
    Fill
    ========================================================================== */
@@ -97,22 +104,22 @@
 .outlined {
     background-color: transparent;
     color: var(--btn-color);
-    outline: var(--border-width-xs) solid var(--btn-color);
+    border: var(--border-width-xs) solid var(--btn-color);
 }
 
 .outlined:not(:disabled):hover {
     color: var(--btn-hover);
-    outline-color: var(--btn-hover);
+    border-color: var(--btn-hover);
 }
 
 .outlined:not(:disabled):active {
     color: var(--btn-active);
-    outline-color: var(--btn-active);
+    border-color: var(--btn-active);
 }
 
 .outlined:disabled {
     color: var(--disabled);
-    outline-color: var(--disabled);
+    border-color: var(--disabled);
 }
 
 /* ==========================================================================

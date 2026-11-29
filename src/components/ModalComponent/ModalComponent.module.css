@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Color schemes
+   ========================================================================== */
+
+.default,
+.acknowledgment {
+    --btn-color: var(--primary);
+    --btn-hover: var(--primary-hover);
+    --btn-active: var(--primary-active);
+    --btn-foreground: var(--primary-foreground);
+}
+
+.danger {
+    --icon-color: var(--error); 
+    --icon-background: var(--error-hover);
+}
+
+/* ==========================================================================
+   Styles
+   ========================================================================== */
+
+.component {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--overlay);
+    z-index: 9999;
+}
+
+.modal {
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border-radius: var(--radius-lg);
+    border: var(--border-width-xs) solid var(--border);
+}
+
+.modal__header {
+    width: 100%;
+    display: flex;
+
+    .modal__closeIcon {
+        margin-left: auto;
+    }
+}
+
+.header__content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.modal__icon {
+    width: var(--space-6);
+    height: var(--space-6);
+    background-color: color-mix(in srgb, var(--icon-background) 10%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-1);
+    border-radius: var(--radius-full);
+    color: var(--icon-color);
+}
+
+.modal__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.modal__title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+}
+
+.modal__message {
+    color: var(--muted-foreground);
+    font-size: var(--font-size-md);
+}
+
+.modelControls {
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end; 
+    flex-direction: row;
+    gap: var(--space-3);
+
+    button {
+        width: 100%;
+    }
+}
