@@ -2,7 +2,7 @@ import styles from './PayrollSectionComponent.module.css';
 import Close from '../../assets/icons/Close.svg?react';
 import Warning from '@mui/icons-material/WarningAmberOutlined';
 import More from '@mui/icons-material/MoreVert';
-import { ColorPickerPanel, EditableLabelComponent, IconButtonComponent, IconPickerPanel, ModalComponent, SliderComponent, InputGroupComponent, TextFieldComponent } from '../../components';
+import { ColorPickerPanel, EditableLabelComponent, IconButtonComponent, IconPickerPanel, ModalComponent, SliderComponent, InputGroupComponent, TextFieldComponent, MenuComponent, MenuItemComponent } from '../../components';
 import { PAYROLL_ICONS, PAYROLL_COLORS } from '../../constants';
 import { useEffect, useState } from 'react';
 import { useAuth } from '../../hooks';
@@ -22,11 +22,13 @@ type PayrollSectionComponentProps = {
 const repository = new PaysheetSectionRepository();
 
 export function PayrollSectionComponent ({id, name = 'New Section', icon = "payments", color = "#ff0000", percentage = 0, onRemove}: PayrollSectionComponentProps) {
+    const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const [currentName, setCurrentName] = useState(name);
     const [tempValue, setTempValue] = useState(name);
     const [currentPercentage, setCurrentPercentage] = useState(percentage);
     const [currentColor, setCurrentColor] = useState(color);
     const [currentIcon, setCurrentIcon] = useState(icon);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isEditModalOpen, setisEditModalOpen] = useState(false);
     const [expandedPanel, setExpandedPanel] = useState<'icon' | 'color' | null>(null);
@@ -76,6 +78,11 @@ export function PayrollSectionComponent ({id, name = 'New Section', icon = "paym
             percentage: newPercentage
         });
     }
+
+    const handleOpenMenu = (event: React.MouseEvent<HTMLButtonElement>) => {
+        setAnchorEl(event.currentTarget);
+        setIsMenuOpen(true);
+    };
 
     useEffect(() => {
         const timeout = setTimeout(() => {
@@ -130,9 +137,13 @@ export function PayrollSectionComponent ({id, name = 'New Section', icon = "paym
                     <IconButtonComponent variant="ghost" color='neutral' size='small' onClick={() => setIsModalOpen(true)} className={styles.desktop}>
                         <Close/>
                     </IconButtonComponent>
-                    <IconButtonComponent variant="ghost" color='neutral' size='small' onClick={() => {setisEditModalOpen(true); setTempValue(currentName);}} className={styles.mobile}>
+                    <IconButtonComponent variant="ghost" color='neutral' size='small' onClick={handleOpenMenu} className={styles.mobile}>
                         <More/>
                     </IconButtonComponent>
+                    <MenuComponent triggerEl={anchorEl} open={isMenuOpen} placement='BottomEnd' onClose={() => setIsMenuOpen(false)}>
+                        <MenuItemComponent onClick={() => {setIsMenuOpen(false); setisEditModalOpen(true); setTempValue(currentName);}}>Edit name</MenuItemComponent>
+                        <MenuItemComponent onClick={() => {setIsMenuOpen(false); setIsModalOpen(true);}}>Delete section</MenuItemComponent>
+                    </MenuComponent>
                 </div>
             </div>
             {expandedPanel === 'icon' && (

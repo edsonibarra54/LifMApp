@@ -9,5 +9,5 @@
 
 .addSection {
     width: 100%;
-    outline-style: dashed;
+    border-style: dashed;
 }
