@@ -16,12 +16,11 @@ type PayrollSectionComponentProps = {
     icon?: IconVariant,
     color?: string,
     percentage?: number,
-    onRemove?: () => void;
 };
 
 const repository = new PaysheetSectionRepository();
 
-export function PayrollSectionComponent ({id, name = 'New Section', icon = "payments", color = "#ff0000", percentage = 0, onRemove}: PayrollSectionComponentProps) {
+export function PayrollSectionComponent ({id, name = 'New Section', icon = "payments", color = "#ff0000", percentage = 0}: PayrollSectionComponentProps) {
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const [currentName, setCurrentName] = useState(name);
     const [tempValue, setTempValue] = useState(name);
@@ -117,7 +116,6 @@ export function PayrollSectionComponent ({id, name = 'New Section', icon = "paym
 
         await repository.delete(id);
 
-        onRemove?.();
         setIsModalOpen(false);
     }
 
