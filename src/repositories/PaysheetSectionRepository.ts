@@ -1,4 +1,4 @@
-import { addDoc, collection, deleteDoc, doc, DocumentSnapshot, getDoc, getDocs, orderBy, query, QueryDocumentSnapshot, updateDoc, where } from "firebase/firestore";
+import { addDoc, collection, deleteDoc, doc, DocumentSnapshot, getDoc, getDocs, onSnapshot, orderBy, query, QueryDocumentSnapshot, updateDoc, where } from "firebase/firestore";
 import { db } from "../firebase";
 import type { PaysheetSection, CreatePaysheetSection } from "../models";
 
@@ -82,5 +82,21 @@ export class PaysheetSectionRepository {
         const sectionRef = this.getDocument(id);
 
         await deleteDoc(sectionRef);
+    }
+
+    subscribeByUserId(userId: string, callback: (sections: PaysheetSection[]) => void) {
+        const q = query(
+            collection(db, 'paysheet_sections'),
+            where('userId', '==', userId)
+        );
+
+        return onSnapshot(q, snapshot => {
+            const data = snapshot.docs.map(doc => ({
+                id: doc.id,
+                ...doc.data(),
+            })) as PaysheetSection[];
+
+            callback(data);
+        })
     }
 }
