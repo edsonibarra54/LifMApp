@@ -19,10 +19,12 @@
     "@emotion/styled": "^11.14.1",
     "@mui/icons-material": "^9.5.0",
     "@mui/material": "^9.5.0",
+    "@recharts/devtools": "^0.0.20",
     "firebase": "^13.0.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router": "^7.18.4",
+    "recharts": "^3.11.3",
     "vite-plugin-svgr": "^5.2.0"
   },
   "devDependencies": {
