@@ -2,11 +2,14 @@ import styles from './PayrollSectionComponent.module.css';
 import Close from '../../assets/icons/Close.svg?react';
 import Warning from '@mui/icons-material/WarningAmberOutlined';
 import More from '@mui/icons-material/MoreVert';
+import ArrowRight from '@mui/icons-material/KeyboardArrowRight';
+import ArrowDown from '@mui/icons-material/KeyboardArrowDown';
 import { ColorPickerPanel, EditableLabelComponent, IconButtonComponent, IconPickerPanel, ModalComponent, SliderComponent, InputGroupComponent, TextFieldComponent, MenuComponent, MenuItemComponent } from '../../components';
 import { PAYROLL_ICONS, PAYROLL_COLORS } from '../../constants';
 import { useEffect, useState } from 'react';
 import { useAuth } from '../../hooks';
 import { PaysheetSectionRepository } from '../../repositories';
+import { PayrollSubsectionComponent } from './PayrollSubsectionComponent';
 
 type IconVariant = keyof typeof PAYROLL_ICONS;
 
@@ -31,6 +34,7 @@ export function PayrollSectionComponent ({id, name = 'New Section', icon = "paym
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isEditModalOpen, setisEditModalOpen] = useState(false);
+    const [isSubsectionsOpen, setisSubsectionsOpen] = useState(false);
     const [expandedPanel, setExpandedPanel] = useState<'icon' | 'color' | null>(null);
 
     const { firebaseUser } = useAuth();
@@ -157,12 +161,36 @@ export function PayrollSectionComponent ({id, name = 'New Section', icon = "paym
                 </div>
             )}
             <SliderComponent step={1} value={currentPercentage} onChange={setCurrentPercentage}/>
+            <div className={styles.subdistributions}>
+                <div className={styles.subdistributions__header}>
+                    <div className={styles.header__title} onClick={() => setisSubsectionsOpen(!isSubsectionsOpen)}>
+                        {isSubsectionsOpen && (
+                            <ArrowDown fontSize='small'/>
+                        )}
+                        {!isSubsectionsOpen && (
+                            <ArrowRight fontSize='small'/>
+                        )}
+                        <span>Subdistributions (5)</span>
+                    </div>
+                    <div className={styles.addSubsection} onClick={() => setisSubsectionsOpen(true)}>+ Add</div>
+                </div>
+                {isSubsectionsOpen && (
+                    <div className={styles.subdistributions__sections}>
+                        <PayrollSubsectionComponent/>
+                        <div className={styles.section__results}>
+                            <span>Internal total</span>
+                            <span className={styles.result}>100/100%</span>
+                        </div>
+                        {/* <span>Split this section into more specific destinations.</span> */}
+                    </div>
+                )}
+            </div>
             <ModalComponent
                 isOpen={isModalOpen}
                 closable
                 variant='danger'
                 title='Delete section?'
-                message="New and all of its subdistributions will be permanently removed from your current distribution."
+                message="Savings and all of its subdistributions will be permanently removed from your current distribution."
                 secondaryButtonText='Cancel'
                 primaryButtonText='Delete section'
                 icon={<Warning/>}

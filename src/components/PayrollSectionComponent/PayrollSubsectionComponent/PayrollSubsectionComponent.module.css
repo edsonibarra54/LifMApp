@@ -1,0 +1,59 @@
+.component {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+    justify-content: space-between;
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    background-color: var(--layer);
+}
+
+.label {
+    color: var(--muted-foreground) !important;
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.elements {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.input {
+    width: 50px;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.icon {
+    cursor: pointer;
+}
+
+.modal {
+    width: 350px;
+}
+
+@media (max-width: 640px) {
+    .elements {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-1);
+    }
+
+    .modal {
+        width: 100%;
+        max-width: 100%;
+        margin: var(--space-4);
+    }
+}
