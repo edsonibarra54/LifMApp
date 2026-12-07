@@ -1,12 +1,17 @@
 import type { FieldValue } from 'firebase/firestore';
 import { PAYROLL_ICONS } from '../constants';
 
-export interface PaysheetSection {
+interface PaysheetCategoryBase {
     id: string;
-    userId: string;
     name: string;
-    icon: keyof typeof PAYROLL_ICONS;
-    color: string;
     percentage: number;
     createdAt: FieldValue;
 }
+
+export interface PaysheetSection extends PaysheetCategoryBase  {
+    userId: string;
+    icon: keyof typeof PAYROLL_ICONS;
+    color: string;
+}
+
+export interface PaysheetSubsection extends PaysheetCategoryBase {}

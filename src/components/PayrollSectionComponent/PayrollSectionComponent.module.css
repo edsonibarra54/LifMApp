@@ -101,6 +101,10 @@
     color: var(--primary-hover);
 }
 
+.addSubsection:active {
+    color: var(--primary-active);
+}
+
 .result {
     color: var(--success-hover);
 }

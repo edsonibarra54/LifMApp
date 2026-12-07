@@ -6,18 +6,23 @@ import styles from './PayrollSubsectionComponent.module.css';
 import Warning from '@mui/icons-material/WarningAmberOutlined';
 import Close from '@mui/icons-material/Close';
 import { ModalComponent } from '../../ModalComponent';
+import { PaysheetSubsectionRepository } from '../../../repositories';
+import { useAuth } from '../../../hooks';
     
 type PayrollSubsectionComponentProps = {
-    // id?: string,
+    id: string,
+    parentId: string,
     name?: string,
     percentage?: number,
-    onRemove?: () => void;
 };
 
-export function PayrollSubsectionComponent({name = 'New Section', percentage = 0, onRemove}: PayrollSubsectionComponentProps) {
+export function PayrollSubsectionComponent({id, parentId, name = 'New Section', percentage = 0}: PayrollSubsectionComponentProps) {
     const [currentName, setCurrentName] = useState(name);
     const [currentPercentage, setCurrentPercentage] = useState(percentage);
     const [isModalOpen, setIsModalOpen] = useState(false);
+
+    const { firebaseUser } = useAuth();
+    const repository = new PaysheetSubsectionRepository();
 
     const MinLength = 5;
     const MaxLength = 25;
@@ -25,25 +30,32 @@ export function PayrollSubsectionComponent({name = 'New Section', percentage = 0
     const handleNameChange = async (newName: string) => {
         setCurrentName(newName);
 
-        // await repository.update(id, {
-        //     name: newName
-        // });
+        await repository.update(parentId, id, {
+            name: newName
+        });
     }
 
-    const removeSection = async () => {
-        // if (!firebaseUser) return;
+    const handlePercentageChange = async ( newPercentage: string) => {
+        setCurrentPercentage(Number(newPercentage));
 
-        // await repository.delete(id);
+        await repository.update(parentId, id, {
+            percentage: Number(newPercentage)
+        });
+    }
 
-        onRemove?.();
+    const removeSubsection = async () => {
+        if (!firebaseUser) return;
+
+        await repository.delete(parentId, id);
+        
         setIsModalOpen(false);
     }
 
     return (
         <div className={styles.component}>
-            <EditableLabelComponent className={styles.label} minLength={MinLength} maxLength={MaxLength} value={currentName} showActions={false} onChange={(newValue) => { handleNameChange(newValue); }}/>
+            <EditableLabelComponent className={styles.label} minLength={MinLength} maxLength={MaxLength} value={currentName} showActions={false} onChange={(newValue) => handleNameChange(newValue)}/>
             <div className={styles.elements}>
-                <TextFieldComponent className={styles.input} placeholder='0' suffix='%' type='number' keyboardType='numeric' maxValue={100} minValue={0} value={String(currentPercentage)} onChange={(value) => setCurrentPercentage(Number(value))}/>
+                <TextFieldComponent className={styles.input} placeholder='0' suffix='%' type='number' keyboardType='numeric' maxValue={100} minValue={0} value={String(currentPercentage)} onChange={(newValue) => handlePercentageChange(newValue)}/>
                 <IconButtonComponent variant='ghost' color='neutral' onClick={() => setIsModalOpen(true)}>
                     <Close fontSize="small" className={styles.icon}/>
                 </IconButtonComponent>
@@ -58,7 +70,7 @@ export function PayrollSubsectionComponent({name = 'New Section', percentage = 0
                 primaryButtonText='Delete subsection'
                 icon={<Warning/>}
                 onClose={() => setIsModalOpen(false)}
-                onConfirmation={removeSection}
+                onConfirmation={removeSubsection}
                 className={styles.modal}>
             </ModalComponent>
         </div>

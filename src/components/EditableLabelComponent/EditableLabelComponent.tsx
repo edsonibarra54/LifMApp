@@ -22,6 +22,7 @@ export function EditableLabelComponent({className, value = "Label", minLength, m
 
     const confirmChange = () => {
         setOpen(false);
+
         onChange?.(tempValue);
     };
 
@@ -47,7 +48,7 @@ export function EditableLabelComponent({className, value = "Label", minLength, m
         return () => {
             document.removeEventListener("mousedown", handleClickOutside);
         };
-    }, [showActions]);
+    }, [showActions, tempValue]);
     
     return (
         <div ref={containerRef} className={`${styles.component} ${className ?? ''}`}>
