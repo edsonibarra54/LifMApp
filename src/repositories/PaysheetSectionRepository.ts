@@ -3,9 +3,7 @@ import { db } from "../firebase";
 import type { PaysheetSection, CreatePaysheetSection } from "../models";
 
 export class PaysheetSectionRepository {
-    private mapToPaysheetSection(
-        snapshot: QueryDocumentSnapshot | DocumentSnapshot
-    ): PaysheetSection {
+    private mapToPaysheetSection(snapshot: QueryDocumentSnapshot | DocumentSnapshot): PaysheetSection {
         const data = snapshot.data();
 
         return {
@@ -19,8 +17,23 @@ export class PaysheetSectionRepository {
         };
     }
 
+    private getCollection() {
+        return collection(
+            db,
+            'paysheet_sections'
+        );
+    }
+
+    private getDocument(sectionId: string) {
+        return doc(
+            db,
+            'paysheet_sections',
+            sectionId
+        );
+    }
+
     async getById(id: string): Promise<PaysheetSection | null> {
-        const docRef = doc(db, 'paysheet_sections', id);
+        const docRef = this.getDocument(id);
         const snapshot = await getDoc(docRef);
 
         if (!snapshot.exists()) {
@@ -32,7 +45,7 @@ export class PaysheetSectionRepository {
 
     async getAllByUserId(userId: string): Promise<PaysheetSection[]> {
         const q = query(
-            collection(db, 'paysheet_sections'),
+            this.getCollection(),
             where('userId', '==', userId),
             orderBy("createdAt", "asc")
         );
@@ -54,24 +67,20 @@ export class PaysheetSectionRepository {
         const { ...data } = section;
 
         await addDoc(
-            collection(db, 'paysheet_sections'),
+            this.getCollection(),
             data
         );
     }
 
     async update(id: string, data: Partial<Pick<PaysheetSection,'name' | 'icon' | 'color' | 'percentage'>>): Promise<void> {
-        const sectionRef = doc(db, 'paysheet_sections', id);
+        const sectionRef = this.getDocument(id);
 
         await updateDoc(sectionRef, data);
     }
 
     async delete(id: string): Promise<void> {
-        try {
-            const sectionRef = doc(db, "paysheet_sections", id);
-            await deleteDoc(sectionRef);
-        } catch (error) {
-            console.error("Error deleting section:", error);
-            throw error;
-        }
+        const sectionRef = this.getDocument(id);
+
+        await deleteDoc(sectionRef);
     }
 }
