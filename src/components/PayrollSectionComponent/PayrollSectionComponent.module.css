@@ -105,8 +105,16 @@
     color: var(--primary-active);
 }
 
-.result {
+.result.success {
     color: var(--success-hover);
+}
+
+.result.warning {
+    color: var(--warning);
+}
+
+.result.error {
+    color: var(--error-hover);
 }
 
 .modal {

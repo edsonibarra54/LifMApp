@@ -6,6 +6,7 @@
 
     opacity: 1;
     transition: opacity 250ms ease;
+    z-index: 1000;
 }
 
 .drawer {

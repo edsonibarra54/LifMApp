@@ -1,9 +1,9 @@
 import styles from './Distribution.module.css';
 import Add from '../../assets/icons/Add.svg?react';
-import { ButtonComponent, DonutChartComponent, PayrollSectionComponent } from '../../components'; 
+import { BannerComponent, ButtonComponent, DonutChartComponent, PayrollSectionComponent } from '../../components'; 
 import { PaysheetSectionRepository } from '../../repositories/PaysheetSectionRepository';
 import { useAuth } from '../../hooks';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { PAYROLL_COLORS } from '../../constants';
 import type { PaysheetSection } from '../../models/PaysheetSection';
 import { serverTimestamp } from 'firebase/firestore';
@@ -12,12 +12,22 @@ import type { DonutChartSegment } from '../../models/DonutChartSegment';
 export function Distribution() {
     const { firebaseUser } = useAuth();
     const [sections, setSections] = useState<PaysheetSection[]>([]);
+    const [invalidSubsections, setInvalidSubsections] = useState<Record<string, boolean>>({});
 
     const chartData: DonutChartSegment[] = sections.map(section => ({
         name: section.name,
         value: section.percentage,
         fill: section.color,
     }));
+
+    const totalPercentage = sections.reduce(
+        (total, section) => total + section.percentage,
+        0
+    );
+
+    const hasInvalidSubsections = Object.values(
+        invalidSubsections
+    ).some(isInvalid => isInvalid);
 
     const createSection = async () => {
         if (!firebaseUser) return;
@@ -33,6 +43,27 @@ export function Distribution() {
             createdAt: serverTimestamp(),
         });
     }
+
+    const handlePercentageChange = (id: string, percentage: number) => {
+        setSections(prev =>
+            prev.map(section =>
+                section.id === id
+                    ? { ...section, percentage }
+                    : section
+            )
+        );
+    };
+
+    const handleSubsectionsValidationChange = useCallback((id: string, isInvalid: boolean) => {
+        setInvalidSubsections(prev => {
+            if (prev[id] === isInvalid) return prev;
+
+            return {
+                ...prev,
+                [id]: isInvalid
+            };
+        });
+    }, []);
 
     useEffect(() => {
         if (!firebaseUser) return;
@@ -50,10 +81,34 @@ export function Distribution() {
     return (
         <section className={styles.view}>
             <div className={styles.view__sections}>
-                {sections.map(section => (
-                    <PayrollSectionComponent key={section.id} id={section.id} name={section.name} icon={section.icon} color={section.color} percentage={section.percentage}/>
-                ))}
-                <ButtonComponent variant='outlined' color='neutral' leftIcon={<Add/>} className={styles.addSection} onClick={createSection}>Add Section</ButtonComponent>
+                <div className={styles.sections__calculations}>
+                    <div className={styles.calculations__header}>
+                        <span className={styles.header__title}>Your payroll sections</span>
+                        <span className={styles.header__subtitle}>Create a distribution you can reuse for every payment.</span>
+                    </div>
+                    <div className={`${styles.calculations__value} ${totalPercentage < 100 ? styles.warning : totalPercentage == 100 ? styles.success : styles.error}`}>{totalPercentage}/100%</div>
+                </div>
+                {totalPercentage > 100 && (
+                    <BannerComponent variant='error'>
+                        The total exceeds 100% by {totalPercentage - 100}%. Adjust the percentages.
+                    </BannerComponent>
+                )}
+                {totalPercentage < 100 && (
+                    <BannerComponent variant='warning'>
+                        {100 - totalPercentage}% remains unassigned. The total must add up to 100%.
+                    </BannerComponent>
+                )}
+                {totalPercentage !== 100 || hasInvalidSubsections && (
+                    <BannerComponent variant='warning'>
+                        One or more subdistributions do not add up to 100%. Review their internal values.
+                    </BannerComponent>
+                )}
+                <div className={styles.sections}>
+                    {sections.map(section => (
+                        <PayrollSectionComponent key={section.id} id={section.id} name={section.name} icon={section.icon} color={section.color} percentage={section.percentage} onPercentageChange={handlePercentageChange} onSubsectionsValidationChange={handleSubsectionsValidationChange}/>
+                    ))}
+                    <ButtonComponent variant='outlined' color='neutral' leftIcon={<Add/>} className={styles.addSection} onClick={createSection}>Add Section</ButtonComponent>
+                </div>
             </div>
             <div className={styles.view__chartCard}>
                 <h3>Base Distribution</h3>
