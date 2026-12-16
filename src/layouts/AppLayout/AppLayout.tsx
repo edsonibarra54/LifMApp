@@ -41,7 +41,7 @@ export function AppLayout() {
             <section className={styles.headerTitle}>
               <h1>{currentPage?.title}</h1>
               <span>{currentPage?.subtitle}</span>
-          </section>
+            </section>
           </div>
           <div onClick={toggleTheme}>
             <ThemeToggle theme={theme} className={styles.toggle}/>

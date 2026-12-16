@@ -21,12 +21,13 @@ type PayrollSectionComponentProps = {
     icon?: IconVariant,
     color?: string,
     percentage?: number,
-    onRemove?: () => void;
+    onPercentageChange?: (id: string, value: number) => void;
+    onSubsectionsValidationChange?: (id: string, isInvalid: boolean) => void;
 };
 
 const repository = new PaysheetSectionRepository();
 
-export function PayrollSectionComponent ({id, name = 'New Section', icon = "payments", color = "#ff0000", percentage = 0, onRemove}: PayrollSectionComponentProps) {
+export function PayrollSectionComponent ({id, name = 'New Section', icon = "payments", color = "#ff0000", percentage = 0, onPercentageChange, onSubsectionsValidationChange}: PayrollSectionComponentProps) {
     const [subsections, setSubsections] = useState<PaysheetSubsection[]>([]);
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const [currentName, setCurrentName] = useState(name);
@@ -45,6 +46,13 @@ export function PayrollSectionComponent ({id, name = 'New Section', icon = "paym
     const IconComponent = PAYROLL_ICONS[currentIcon ?? 'payments'];
     const MinLength = 5;
     const MaxLength = 25;
+
+    const totalPercentage = subsections.reduce(
+        (total, section) => total + section.percentage,
+        0
+    );
+
+    const hasInvalidSubsections = subsections.length > 0 && Math.abs(totalPercentage - 100) > 0.000001;
 
     const togglePanel = ( panel: 'icon' | 'color' ) => {
         setExpandedPanel(
@@ -81,6 +89,10 @@ export function PayrollSectionComponent ({id, name = 'New Section', icon = "paym
     }
 
     const handlePercentageChange = async (newPercentage: number) => {
+        onPercentageChange?.(id, newPercentage);
+    }
+
+    const handlePercentageCommit = async (newPercentage: number) => {
         await repository.update(id, {
             percentage: newPercentage
         });
@@ -105,8 +117,10 @@ export function PayrollSectionComponent ({id, name = 'New Section', icon = "paym
     }, [firebaseUser]);
 
     useEffect(() => {
+        handlePercentageChange(currentPercentage);
+
         const timeout = setTimeout(() => {
-            handlePercentageChange(currentPercentage);
+            handlePercentageCommit(currentPercentage);
         }, 700);
 
         return () => clearTimeout(timeout);
@@ -132,12 +146,18 @@ export function PayrollSectionComponent ({id, name = 'New Section', icon = "paym
         };
     }, [isEditModalOpen]);
 
+    useEffect(() => {
+        onSubsectionsValidationChange?.(
+            id,
+            hasInvalidSubsections
+        );
+    }, [id, hasInvalidSubsections, onSubsectionsValidationChange]);
+
     const removeSection = async () => {
         if (!firebaseUser) return;
 
         await repository.delete(id);
 
-        onRemove?.();
         setIsModalOpen(false);
     }
 
@@ -211,7 +231,7 @@ export function PayrollSectionComponent ({id, name = 'New Section', icon = "paym
                         {subsections.length != 0 && (
                             <div className={styles.section__results}>
                                 <span>Internal total</span>
-                                <span className={styles.result}>100/100%</span>
+                                <span className={`${styles.result} ${totalPercentage < 100 ? styles.warning : totalPercentage == 100 ? styles.success : styles.error}`}>{totalPercentage}/100%</span>
                             </div>
                         )}
                         {subsections.length == 0 && (

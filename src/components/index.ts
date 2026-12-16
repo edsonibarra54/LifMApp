@@ -12,3 +12,5 @@ export * from './PayrollSectionComponent/ColorPickerPanel';
 export * from './PayrollSectionComponent/IconPickerPanel';
 export * from './ModalComponent';
 export * from './MenuComponent';
+export * from './DonutChartComponent';
+export * from './BannerComponent';
