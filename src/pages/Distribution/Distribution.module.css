@@ -4,10 +4,58 @@
     min-width: 0;
     display: flex;
     flex-direction: row;
-    gap: var(--space-3);
+    gap: var(--space-5);
 }
 
 .view__sections {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.sections__calculations {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.calculations__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.header__title {
+    font-size: var(--font-size-md);
+}
+
+.header__subtitle {
+    color: var(--muted-foreground);
+    font-size: var(--font-size-sm);
+}
+
+.calculations__value {
+    height: fit-content;
+    background-color: var(--card);
+    border-radius: var(--radius-md);
+    padding: var(--space-2);
+    font-size: var(--font-size-sm);
+}
+
+.calculations__value.success {
+    color: var(--success-hover);
+}
+
+.calculations__value.warning {
+    color: var(--warning);
+}
+
+.calculations__value.error {
+    color: var(--error-hover);
+}
+
+.sections {
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -79,6 +127,15 @@
 @media (max-width: 640px) {
     .view {
         flex-direction: column-reverse;
+    }
+
+    .sections__calculations {
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+
+    .calculations__value {
+        width: fit-content;
     }
 
     .view__chartCard {

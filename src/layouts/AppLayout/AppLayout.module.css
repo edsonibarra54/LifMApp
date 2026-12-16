@@ -65,7 +65,8 @@
   text-align: left;
   
   span {
-    font-size: var(--font-size-md);
+    color: var(--muted-foreground);
+    font-size: var(--font-size-sm);
     line-height: var(--line-height-tight);
   }
 }

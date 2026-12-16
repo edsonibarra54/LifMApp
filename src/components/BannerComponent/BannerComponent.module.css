@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Variants
+   ========================================================================== */
+
+.success {
+    --banner-background: var(--success-background);
+    --banner-foreground: var(--success-active);
+    --banner-border: var(--success-border);
+}
+
+.info {
+    --banner-background: var(--info-background);
+    --banner-foreground: var(--info-active);
+    --banner-border: var(--info-border);
+}
+.warning {
+    --banner-background: var(--warning-background);
+    --banner-foreground: var(--warning-active);
+    --banner-border: var(--warning-border);
+}
+
+.error {
+    --banner-background: var(--error-background);
+    --banner-foreground: var(--error);
+    --banner-border: var(--error-border);
+}
+
+/* ==========================================================================
+   Component
+   ========================================================================== */
+
+.banner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    color: var(--banner-foreground);
+    background-color: color-mix(in srgb, var(--banner-background) 30%, transparent);
+    border: var(--border-width-xs) solid var(--banner-border);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+}
