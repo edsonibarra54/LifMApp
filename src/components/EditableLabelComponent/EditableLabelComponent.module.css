@@ -3,23 +3,35 @@
     flex-direction: row;
     align-items: center;
     gap: var(--space-2);
+    font-size: var(--font-size-md);
+    font-family: var(--font-family-base);
 }
 
 .label {
     padding: 8px;
+    border-bottom: var(--border-width-xs) solid transparent;
 }
 
 .trigger {
     cursor: pointer;
 }
 
+.prefix, .suffix {
+    line-height: var(--line-height-tight);
+}
+
 .input {
     field-sizing: content;
     color: currentColor;
     background-color: transparent;
-    font-size: var(--font-size-md);
-    font-family: var(--font-family-base);
+    font-size: inherit;
+    font-family: inherit;
     border: 0;
+    border-bottom: var(--border-width-xs) solid transparent;
+    box-sizing: border-box;
+}
+
+.border {
     border-bottom: var(--border-width-xs) solid var(--primary);
 }
 

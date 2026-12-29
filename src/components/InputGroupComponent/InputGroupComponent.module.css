@@ -6,10 +6,10 @@
 
 .label {
     color: var(--foreground);
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-sm);
 }
 
 .helper {
     color: var(--muted-foreground);
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-sm);
 }

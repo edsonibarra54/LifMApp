@@ -18,7 +18,17 @@
     color: var(--foreground);
     background-color: transparent;
     border: 0;
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-normal);
+    padding: 0;
+}
+
+input::placeholder {
+    color: var(--text-placeholder);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-normal);
 }
 
 .input:focus {
