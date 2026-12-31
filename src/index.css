@@ -246,6 +246,9 @@
   /* Content displayed on selected backgrounds. */
   --selected-foreground: var(--blue-80);
 
+  /* Selected element being hovered. */
+  --selected-hover: var(--blue-30);
+
   /* ==========================================================================
      COLORS - MUTED & TEXT HIERARCHY
      ========================================================================== */
@@ -399,6 +402,8 @@
   /* ==========================================================================
      SPACING
      ========================================================================== */
+
+  --space-05: 2px;
 
   /* Tiny spacing */
   --space-1: 4px;
@@ -610,6 +615,7 @@
   /* Selection */
   --selected: var(--blue-80);
   --selected-foreground: var(--blue-20);
+  --selected-hover: var(--blue-70);
 
   /* Muted & text hierarchy */
   --muted: var(--gray-90);

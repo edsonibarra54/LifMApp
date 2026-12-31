@@ -1,0 +1,81 @@
+.view {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.view__income {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.card__title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+}
+
+.valueCard__inputs {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.incomeDropdown {
+    height: fit-content;
+}
+
+.incomeLabel {
+    font-size: var(--font-size-3xl);
+}
+
+.reportCard__inputs {
+    width: 100%;
+    display: flex;
+    gap: var(--space-3);
+}
+
+.reportCard__inputs > div {
+    flex: 1;  
+}
+
+.view__breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.breakdown__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header__titles {
+    display: flex;
+    flex-direction: column;
+}
+
+.header__title {
+    font-size: var(--font-size-md);
+}
+
+.header__subtitle {
+    color: var(--muted-foreground);
+    font-size: var(--font-size-sm);
+}
+
+.breakdown__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+}

@@ -1,0 +1,168 @@
+.component {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    background-color: var(--layer);
+    padding: var(--space-3);
+    border: var(--border-width-xs) solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-normal);
+}
+
+.placeholder {
+    color: var(--text-placeholder);
+    font-weight: var(--font-weight-normal);
+}
+
+.input {
+    width: 100%;
+    color: var(--foreground);
+    background-color: transparent;
+    border: 0;
+}
+
+.input:focus {
+    outline: none;
+}
+
+.menu {
+    width: 300px;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.menu__header {
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.header__date {
+    height: fit-content;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+}
+
+.header__controls {
+    width: fit-content;
+    height: fit-content;
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-2);
+}
+
+.panel__years,
+.panel__months {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+    place-items: center;
+    overflow-y: auto;
+}
+
+.year,
+.month {
+    width: var(--space-8);
+    height: var(--space-6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xl);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.panel__days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: var(--space-1);
+    place-items: center;
+}
+
+.dayName {
+    width: var(--space-5);
+    height: var(--space-5);
+    font-size: var(--font-size-xs);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.day {
+    width: var(--space-6);
+    height: var(--space-6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.year:hover,
+.month:hover,
+.day:hover {
+    background-color: var(--secondary-hover);
+    color: var(--secondary-foreground);
+}
+
+.selected {
+    background-color: var(--selected);
+    color: var(--selected-foreground);
+}
+
+.selected:hover {
+    background-color: var(--selected-hover);
+}
+
+.today {
+    border: var(--border-width-xs) solid var(--secondary);
+}
+
+.differentMonth {
+    color: var(--muted-foreground);
+}
+
+.panel__years {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2);
+    place-items: center;
+    overflow-y: auto;
+}
+
+.panel__years::-webkit-scrollbar {
+    width: var(--space-1);
+}
+
+.panel__years::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.panel__years::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 10px;
+}
+
+.panel__years::-webkit-scrollbar-thumb:hover {
+    background-color: #555;
+}
+
+.panel__years::-webkit-scrollbar-button {
+    display: none;
+}
